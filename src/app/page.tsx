@@ -39,20 +39,20 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500"></div>
+      <div className="min-h-screen flex items-center justify-center bg-spotify-black">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-spotify-green"></div>
       </div>
     );
   }
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-green-900">
+      <div className="min-h-screen flex items-center justify-center bg-spotify-black">
         <div className="text-center">
-          <h1 className="text-6xl font-bold text-white mb-4">
+          <h1 className="text-6xl font-bold text-text-primary mb-4">
             Spotify Watcher
           </h1>
-          <p className="text-xl text-gray-300 mb-8">
+          <p className="text-xl text-text-secondary mb-8">
             Veja em tempo real o que você está ouvindo
           </p>
           <LoginButton />
@@ -62,7 +62,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-green-900 py-12 px-4">
+    <div className="min-h-screen bg-spotify-dark py-12 px-4">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="mb-8 flex justify-between items-center">
@@ -73,21 +73,22 @@ export default function Home() {
                 alt={user.display_name}
                 width={48}
                 height={48}
-                className="rounded-full border-2 border-green-500"
+                className="rounded-full border-2 border-spotify-green"
               />
             )}
             <div>
-              <h1 className="text-3xl font-bold text-white">
-                Olá, {user?.display_name}!
-              </h1>
-              <p className="text-gray-400">Spotify Watcher</p>
+              <h1 className="text-3xl text-text-primary font-bold">Spotify Watcher</h1>
+              {user && (<p className="text-text-secondary font-bold">
+                {user.display_name}!
+              </p>)}
+              
             </div>
           </div>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-2 rounded-full transition-colors duration-200"
+            className="bg-spotify-gray hover:bg-spotify-light-gray text-text-primary px-6 py-2 rounded-full transition-colors duration-200"
           >
             Sair
           </button>
@@ -97,7 +98,7 @@ export default function Home() {
         <CurrentlyPlaying />
 
         {/* Footer */}
-        <div className="mt-8 text-center text-gray-500 text-sm">
+        <div className="mt-8 text-center text-text-muted text-sm">
           <p>Atualização automática a cada 3 segundos</p>
         </div>
       </div>

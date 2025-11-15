@@ -1,8 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Spotify Dark Theme Colors */
+  --background: #191414;
+  --foreground: #ffffff;
+
+  /* Spotify Brand Colors */
+  --spotify-green: #1DB954;
+  --spotify-green-bright: #1ED760;
+  --spotify-green-dark: #169c46;
+
+  /* Backgrounds */
+  --spotify-black: #191414;
+  --spotify-dark: #121212;
+  --spotify-gray: #282828;
+  --spotify-light-gray: #3E3E3E;
+
+  /* Text Colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --text-muted: #7F7F7F;
+
+  /* Semantic Colors */
+  --error: #E22134;
+  --success: #1DB954;
 }
 
 @theme inline {
@@ -10,15 +31,23 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Spotify Theme Colors */
+  --color-spotify-green: var(--spotify-green);
+  --color-spotify-green-bright: var(--spotify-green-bright);
+  --color-spotify-green-dark: var(--spotify-green-dark);
+  --color-spotify-black: var(--spotify-black);
+  --color-spotify-dark: var(--spotify-dark);
+  --color-spotify-gray: var(--spotify-gray);
+  --color-spotify-light-gray: var(--spotify-light-gray);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-error: var(--error);
+  --color-success: var(--success);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
   background: var(--background);
   color: var(--foreground);
