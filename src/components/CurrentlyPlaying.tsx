@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
+import { FastAverageColor } from 'fast-average-color';
 
 import { spotify } from '@/lib/spotify';
 
@@ -21,10 +22,15 @@ interface CurrentlyPlayingTrack {
   progress_ms: number;
 }
 
-export default function CurrentlyPlaying() {
+interface CurrentlyPlayingProps {
+  onColorChange?: (color: string) => void;
+}
+
+export default function CurrentlyPlaying({ onColorChange }: CurrentlyPlayingProps) {
   const [currentTrack, setCurrentTrack] = useState<CurrentlyPlayingTrack | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const lastImageUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
     const fetchCurrentTrack = async () => {
@@ -49,28 +55,45 @@ export default function CurrentlyPlaying() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const imageUrl = currentTrack?.item?.album.images[0]?.url;
+    
+    if (imageUrl && imageUrl !== lastImageUrlRef.current && onColorChange) {
+      lastImageUrlRef.current = imageUrl;
+      const fac = new FastAverageColor();
+      
+      fac.getColorAsync(imageUrl)
+        .then(color => {
+          onColorChange(color.hex);
+        })
+        .catch(e => {
+          console.error('Erro ao extrair cor:', e);
+        });
+    }
+  }, [currentTrack?.item?.album.images, onColorChange]);
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-spotify-green"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500"></div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-error/10 border border-error rounded-lg p-6 text-center">
-        <p className="text-error">{error}</p>
+      <div className="bg-red-500/10 border border-red-500 rounded-lg p-6 text-center">
+        <p className="text-red-500">{error}</p>
       </div>
     );
   }
 
   if (!currentTrack?.item) {
     return (
-      <div className="bg-spotify-gray rounded-lg p-8 text-center">
+      <div className="bg-gray-800 rounded-lg p-8 text-center">
         <div className="text-6xl mb-4">🎵</div>
-        <p className="text-text-secondary text-lg">Nenhuma música tocando no momento</p>
-        <p className="text-text-muted text-sm mt-2">
+        <p className="text-gray-400 text-lg">Nenhuma música tocando no momento</p>
+        <p className="text-gray-500 text-sm mt-2">
           Abra o Spotify e comece a ouvir algo!
         </p>
       </div>
@@ -89,7 +112,7 @@ export default function CurrentlyPlaying() {
   };
 
   return (
-    <div className="bg-spotify-gray rounded-2xl p-8 shadow-2xl">
+    <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 shadow-2xl transition-colors duration-1000">
       <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
         {/* Capa do álbum */}
         <div className="flex-shrink-0">
@@ -107,35 +130,35 @@ export default function CurrentlyPlaying() {
         <div className="flex-1 w-full">
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-4">
-              <div className={`w-3 h-3 rounded-full ${currentTrack.is_playing ? 'bg-spotify-green animate-pulse' : 'bg-text-muted'}`}></div>
-              <span className="text-spotify-green text-sm font-medium uppercase tracking-wider">
+              <div className={`w-3 h-3 rounded-full ${currentTrack.is_playing ? 'bg-green-500 animate-pulse' : 'bg-gray-500'}`}></div>
+              <span className="text-green-500 text-sm font-medium uppercase tracking-wider">
                 {currentTrack.is_playing ? 'Tocando agora' : 'Pausado'}
               </span>
             </div>
 
-            <h2 className="text-4xl font-bold text-text-primary mb-3 leading-tight">
+            <h2 className="text-4xl font-bold text-white mb-3 leading-tight">
               {track.name}
             </h2>
 
-            <p className="text-xl text-text-secondary mb-2">
+            <p className="text-xl text-gray-300 mb-2">
               {track.artists.map(artist => artist.name).join(', ')}
             </p>
 
-            <p className="text-lg text-text-muted">
+            <p className="text-lg text-gray-400">
               {track.album.name}
             </p>
           </div>
 
           {/* Barra de progresso */}
           <div className="space-y-2">
-            <div className="w-full bg-spotify-light-gray rounded-full h-2 overflow-hidden">
+            <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
               <div
-                className="bg-spotify-green h-full transition-all duration-300 ease-linear"
+                className="bg-green-500 h-full transition-all duration-300 ease-linear"
                 style={{ width: `${progressPercent}%` }}
               ></div>
             </div>
 
-            <div className="flex justify-between text-sm text-text-secondary">
+            <div className="flex justify-between text-sm text-gray-400">
               <span>{formatTime(progress)}</span>
               <span>{formatTime(duration)}</span>
             </div>

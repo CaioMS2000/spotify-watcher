@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   icons: {
     icon: "/musica.png",
   },
-  themeColor: '#191414',
 };
 
 export default function RootLayout({
@@ -27,9 +26,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-spotify-black">
+    <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-spotify-black`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
       </body>
